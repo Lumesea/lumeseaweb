@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumesea_web</title>
+    <style>
+        /* 简单样式优化，替代&nbsp;占位 */
+        .form-group {
+            margin: 10px 0; /* 增加行间距，提升可读性 */
+        }
+        .submit-btn {
+            margin-left: 80px; /* 控制按钮缩进，替代空格占位 */
+        }
+    </style>
+</head>
+<body>
+    <!-- action设为#（测试用），实际项目替换为后端接口地址 -->
+    <form action="#" method="post">
+        <!-- 昵称：增加label、name、placeholder -->
+        <div class="form-group">
+            
+            <label for="nickname">姓名：</label>
+            <input type="text" id="nickname" name="nickname" placeholder="请输入姓名">
+        </div>
+
+        <!-- 密码：增加label、name、placeholder -->
+        <div class="form-group">
+            <label for="password">密码：</label>
+            <input type="password" id="password" name="password" placeholder="请输入密码">
+        </div>
+
+        <!-- 邮箱：拆分前缀+后缀，增加name，便于后端拼接 -->
+        <div class="form-group">
+            <label for="email-prefix">邮箱：</label>
+            <input type="text" id="email-prefix" name="email_prefix" placeholder="请输入邮箱前缀">
+            <select name="email_suffix" id="email-suffix">
+                <option value="qq.com">qq.com</option>
+                <option value="163.com">163.com</option>
+                <option value="outlook.com">outlook.com</option>
+            </select>
+        </div>
+
+        <!-- 性别：增加label，关联radio -->
+        <div class="form-group">
+            <label>性别：</label>
+            <input type="radio" name="gender" id="male" value="男" checked>
+            <label for="male">男</label>
+            <input type="radio" name="gender" id="female" value="女">
+            <label for="female">女</label>
+        </div>
+
+        <!-- 爱好：增加name、value、label -->
+        <div class="form-group">
+            <label>爱好：</label>
+            <input type="checkbox" name="hobby" id="travel" value="旅游">
+            <label for="travel">旅游</label>
+            <input type="checkbox" name="hobby" id="photography" value="摄影">
+            <label for="photography">摄影</label>
+            <input type="checkbox" name="hobby" id="sports" value="运动">
+            <label for="sports">运动</label>
+        </div>
+
+        <!-- 个人简介：增加name、placeholder -->
+        <div class="form-group">
+            <label for="intro">个人简介：</label><br>
+            <textarea name="intro" id="intro" rows="5" cols="30" placeholder="请输入个人简介，50字以上"></textarea>
+        </div>
+
+        <!-- 上传照片：限制图片格式，增加name -->
+        <div class="form-group">
+            <label for="avatar">上传个人照片：</label><br>
+            <input type="file" id="avatar" name="avatar" accept="image/jpg,image/png,image/jpeg">
+        </div>
+
+        <hr>
+        <!-- 修正按钮类型：submit提交，增加reset按钮（可选） -->
+        <!-- <input type="submit" value="立即注册" class="submit-btn"> -->
+        <input type="reset" value="立即注册" style="margin-left: 10px;">
+    </form>
+</body>
+</html>
